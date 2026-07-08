@@ -61,7 +61,8 @@ if [ ! -f "$ofile" ]; then
 #---	Otherwise, compare with existing file
 else
     test -r "$ofile" -a -w "$ofile"  ||  fail "$ofile: Permission denied"
-    if not cmp -s "$ifile" "$ofile"; then
+    cmp -s "$ifile" "$ofile"
+    if [ $? -ne 0 ]; then
 	cp "$ifile" "$ofile"  ||  fail "Failed writing $ofile"
 	if [ "$opt_log" = "y" ]; then
 	    echo "$logmsg"
