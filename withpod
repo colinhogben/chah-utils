@@ -1,0 +1,15 @@
+#!/bin/sh
+#=======================================================================
+# Run in a podman container with current directory mapped & writable
+#=======================================================================
+test $# -ge 1 || { echo "Usage: $0 image [cmd...]" >&2; exit 2; }
+image=$1; shift
+test $# -eq 0 && set /bin/bash
+
+exec podman run -it \
+     --rm \
+     --read-only \
+     --volume "$(pwd):$(pwd):U" \
+     --workdir "$(pwd)" \
+     "$image" \
+     "$@"

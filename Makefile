@@ -32,6 +32,7 @@ UTILS_GNULinux = \
 	pargs penv:pargs \
 	prod \
 	prodls \
+	withpod \
 	xplot \
 
 UTILS_freia = \
